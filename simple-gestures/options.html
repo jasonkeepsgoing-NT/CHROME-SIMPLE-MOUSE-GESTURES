@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple Gestures – Settings</title>
+<style>
+  :root { color-scheme: light dark; --b: #8884; --muted: #888; }
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 880px; margin: 32px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid var(--b); padding-bottom: 4px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 4px 6px; text-align: left; vertical-align: middle; }
+  th { font-weight: 600; font-size: 12px; color: var(--muted); }
+  input[type=text], select, textarea { font: inherit; padding: 4px 6px; box-sizing: border-box; }
+  input.url { width: 100%; }
+  input.g { width: 90px; font-family: ui-monospace, monospace; }
+  .arrow { font-size: 18px; width: 28px; }
+  textarea { width: 100%; height: 70px; }
+  .bar { position: sticky; bottom: 0; padding: 12px 0; display: flex; gap: 8px; align-items: center; background: Canvas; border-top: 1px solid var(--b); margin-top: 24px; }
+  button { font: inherit; padding: 6px 14px; cursor: pointer; }
+  #status { color: #2a9d48; }
+  .row-inline label { margin-right: 18px; }
+</style>
+</head>
+<body>
+<h1>Simple Gestures</h1>
+<div class="muted" id="ver"></div>
+<p class="muted">Everything stays in your browser (chrome.storage). This extension makes no network requests of its own.</p>
+
+<h2>General</h2>
+<div class="row-inline">
+  <label><input type="checkbox" id="gestureEnabled"> Right-button gestures</label>
+  <label><input type="checkbox" id="dragEnabled"> Left-button super drag</label>
+</div>
+<div class="row-inline" style="margin-top:8px">
+  <label>Trail color <input type="color" id="trailColor"></label>
+  <label>Trail width <input type="number" id="trailWidth" min="1" max="12" style="width:60px"></label>
+  <label>Min drag distance (px) <input type="number" id="minDragDistance" min="5" max="200" style="width:70px"></label>
+</div>
+<p class="muted">macOS / Linux: the system opens the context menu on button-down, so a single right-click is swallowed. Double right-click quickly to get the native menu.</p>
+
+<h2>Right-button gestures</h2>
+<p class="muted">Gesture = sequence of U/D/L/R (or arrows ↑↓←→). Example: <code>DR</code> = down then right.</p>
+<table id="gestures"><thead><tr><th>Gesture</th><th></th><th>Action</th><th></th></tr></thead><tbody></tbody></table>
+<button id="addGesture" type="button">+ Add gesture</button>
+
+<h2>Drag selected text</h2>
+<p class="muted"><code>%s</code> = selected text (URL-encoded). If the selection is itself a URL/domain, it is opened directly. An empty template means that direction does nothing for plain text.</p>
+<p class="muted">NetSuite global search example (replace <code>ACCOUNT_ID</code> with your account number):<br>
+<code>https://ACCOUNT_ID.app.netsuite.com/app/common/search/ubersearchresults.nl?quicksearch=T&amp;searchtype=Uber&amp;frame=be&amp;Uber_NAMEtype=KEYWORDSTARTSWITH&amp;Uber_NAME=%s</code></p>
+<table id="textDrag"><thead><tr><th>Dir</th><th>Search URL template</th><th>New tab position</th><th>Foreground</th></tr></thead><tbody></tbody></table>
+
+<h2>Drag link / image</h2>
+<p class="muted">An image inside a link opens the link; a plain image opens the image.</p>
+<table id="linkDrag"><thead><tr><th>Dir</th><th>New tab position</th><th>Foreground</th></tr></thead><tbody></tbody></table>
+
+<h2>Disabled on these sites</h2>
+<p class="muted">One hostname per line, e.g. <code>figma.com</code> (subdomains included).</p>
+<textarea id="excludedHosts"></textarea>
+
+<div class="bar">
+  <button id="save" type="button"><b>Save</b></button>
+  <button id="reset" type="button">Restore defaults</button>
+  <button id="export" type="button">Export</button>
+  <button id="import" type="button">Import</button>
+  <span id="status"></span>
+</div>
+
+<script src="defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

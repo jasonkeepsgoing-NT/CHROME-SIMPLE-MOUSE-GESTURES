@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Simple Gestures",
+  "version": "1.2.1",
+  "version_name": "v20261211-1236 PT",
+  "description": "Minimal, local-only mouse gestures and super drag. No analytics, no network requests.",
+  "permissions": ["storage", "sessions", "offscreen", "clipboardRead", "clipboardWrite", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["defaults.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Simple Gestures – settings" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
