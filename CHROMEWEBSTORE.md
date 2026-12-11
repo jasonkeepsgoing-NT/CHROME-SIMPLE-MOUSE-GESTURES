@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Simple Gestures
 
-> Last Updated: 2026-12-11 (v20261211-1236 PT)
+> Last Updated: 2026-12-11 (v20261211-1521 PT)
 > Format follows the `chrome-extensions` agent skill template (`.claude/skills/chrome-extensions/references/webstore/chromewebstore-template.md`).
 > Status: **not submitted**. Personal use runs unpacked in Developer mode.
 
@@ -15,7 +15,7 @@ Mouse gestures and drag-to-search for Chrome. Works offline, collects no data, a
 **Detailed Description** [REQUIRED]
 Control Chrome with your mouse: hold the right button and draw a short stroke to go back, scroll, switch tabs, close or reopen tabs, reload, copy or paste.
 
-Right-button gestures: ← back, → forward, ↑/↓ scroll one screen, ↓→ close tab, →↓→ reopen closed tab, ↑← / ↑→ previous / next tab, ↑↓ reload, →← copy selection or page address, ↓↑ paste into the field under the cursor, ↓← copy every link in the selection.
+Right-button gestures: ← back, → forward, ↑/↓ scroll one screen, ↓→ close tab, →↓→ reopen closed tab, ↑← / ↑→ previous / next tab, ↑↓ reload, →← copy selection or page address, ↓↑ paste into the field under the cursor, ↓← copy every link in the selection, ↓↑→ duplicate the tab in the background.
 Drag to search: select text and drag it up, right, down or left. Each direction opens your chosen search site in a new background tab. Drag a link or image to open it in a new tab.
 
 How to use: install, then hold the right mouse button and draw. Open Settings from the toolbar icon to change gestures, search sites, tab position, trail colour, and sites where gestures are turned off.
@@ -109,6 +109,7 @@ Not hosted yet. Text to publish:
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.3.0 (v20261211-1521 PT) | 2026-12-11 | New ↓↑→ gesture: duplicate the current tab (same URL) in a background tab to the right. No permission changes. | Draft |
 | 1.2.1 (v20261211-1236 PT) | 2026-12-11 | ↑ text-drag search is empty by default (user sets it in Settings, NetSuite example included); only http(s)/ftp/file/data:image URLs are opened; hint shown when a direction has no search URL; Settings warns when a template has no `%s`. | Draft |
 | 1.2.0 (v20261211-1221 PT) | 2026-12-11 | All drag defaults open in background tabs. | Draft |
 | v20261211-1213 PT | 2026-12-11 | Mapping matched to previous CRX setup; image search removed; left/right tab position for drags; reload without cache. | Draft |

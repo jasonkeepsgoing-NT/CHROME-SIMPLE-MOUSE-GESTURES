@@ -1,4 +1,4 @@
-// Simple Gestures v20261211-1236 PT — offscreen clipboard helper
+// Simple Gestures v20261211-1521 PT — offscreen clipboard helper
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (!msg || msg.target !== 'offscreen') return;
   var ta = document.getElementById('ta');

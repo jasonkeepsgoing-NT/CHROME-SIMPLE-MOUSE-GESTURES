@@ -1,4 +1,4 @@
-// Simple Gestures v20261211-1236 PT
+// Simple Gestures v20261211-1521 PT
 // Shared defaults (loaded by content script, background and options page).
 // Gesture strings use U/D/L/R, e.g. "DR" = down then right.
 
@@ -14,6 +14,7 @@ var MG_ACTIONS = {
   closeTab: 'Close tab',
   reopenTab: 'Reopen closed tab',
   newTab: 'New tab',
+  duplicateTab: 'Duplicate tab (background, right)',
   reload: 'Reload',
   reloadHard: 'Reload without cache (Ctrl+F5)',
   copy: 'Copy selection (or page URL)',
@@ -45,7 +46,8 @@ var MG_DEFAULTS = {
     UR: 'nextTab',
     RL: 'copy',
     DU: 'paste',
-    DL: 'copyLinks'
+    DL: 'copyLinks',
+    DUR: 'duplicateTab'
   },
   // %s = URL-encoded selected text. position: where the new tab goes ("right"/"left" of current tab)
   // U is intentionally empty: set your own search URL in Settings (see README for a NetSuite example).

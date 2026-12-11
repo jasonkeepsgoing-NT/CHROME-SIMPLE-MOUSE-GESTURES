@@ -1,4 +1,4 @@
-// Simple Gestures v20261211-1236 PT — options page
+// Simple Gestures v20261211-1521 PT — options page
 var DIRS = ['U', 'R', 'D', 'L'];
 var ARROW = { U: '↑', D: '↓', L: '←', R: '→' };
 var $ = function (id) { return document.getElementById(id); };

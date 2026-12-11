@@ -1,4 +1,4 @@
-// Simple Gestures v20261211-1236 PT — content script
+// Simple Gestures v20261211-1521 PT — content script
 (function () {
   'use strict';
 

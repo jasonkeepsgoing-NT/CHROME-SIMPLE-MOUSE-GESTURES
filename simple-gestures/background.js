@@ -1,4 +1,4 @@
-// Simple Gestures v20261211-1236 PT — service worker
+// Simple Gestures v20261211-1521 PT — service worker
 importScripts('defaults.js');
 
 chrome.action.onClicked.addListener(function () { chrome.runtime.openOptionsPage(); });
@@ -52,6 +52,14 @@ async function tabAction(action, tab) {
     case 'reloadHard': return chrome.tabs.reload(tab.id, { bypassCache: true });
     case 'closeTab': return chrome.tabs.remove(tab.id);
     case 'newTab': return chrome.tabs.create({ windowId: tab.windowId, index: tab.index + 1 });
+    case 'duplicateTab': {
+      // Same URL in a background tab right of the current one (the top-level page URL, even if the gesture was in an iframe).
+      var url = tab.url || tab.pendingUrl;
+      if (isSafeUrl(url)) return openTab(url, false, tab, 0, 'right');
+      // URL not visible to the extension: fall back to Chrome's duplicate, then bring the original tab back to front.
+      await chrome.tabs.duplicate(tab.id);
+      return chrome.tabs.update(tab.id, { active: true });
+    }
     case 'reopenTab': return chrome.sessions.restore().catch(function () {});
     case 'prevTab':
     case 'nextTab': {
