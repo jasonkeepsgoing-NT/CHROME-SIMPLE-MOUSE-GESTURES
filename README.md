@@ -2,7 +2,7 @@
 
 **Simple Gestures** — a minimal, local-only Chrome extension for mouse gestures and drag-to-search. Manifest V3, about 600 lines of plain JavaScript, no dependencies, no analytics, and no network requests of its own.
 
-Version: v20261211-1236 PT (manifest 1.2.1)
+Version: v20261211-1521 PT (manifest 1.3.0)
 
 It was built to replace CRX Mouse Gestures, whose privacy policy (2026-11-12) allows it to collect browsing, search and shopping data and to share or sell it.
 
@@ -42,6 +42,7 @@ Tabs that are already open get the script automatically on install. If a page do
 | →← | Copy selection (no selection → copy page URL) |
 | ↓↑ | Paste into the field under the cursor or the focused field |
 | ↓← | Copy all links in the selection (one per line, includes plain-text URLs) |
+| ↓↑→ | Duplicate tab: same URL in a background tab right of the current one |
 
 Settings also offers: new tab, and open the links in the selection.
 
@@ -101,7 +102,7 @@ If you used an earlier build, your saved settings still hold the old ↑ URL. Sa
 NODE_PATH=$(npm root -g) node tests/e2e.cjs
 ```
 
-Requires Node and Playwright with a Chromium build that can load extensions. The tests serve a local page, use only local search templates, and do not contact external sites. Current result: 16/16 passed.
+Requires Node and Playwright with a Chromium build that can load extensions. The tests serve a local page, use only local search templates, and do not contact external sites. Current result: 18/18 passed.
 
 ## Agent tooling
 

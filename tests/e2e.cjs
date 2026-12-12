@@ -1,4 +1,4 @@
-// Simple Gestures — end-to-end smoke tests (v20261211-1236 PT)
+// Simple Gestures — end-to-end smoke tests (v20261211-1521 PT)
 // Loads the unpacked extension in Chromium via Playwright and drives real mouse input.
 // Run: node tests/e2e.cjs   (needs `playwright` resolvable and a Chromium build that allows extensions)
 'use strict';
@@ -27,6 +27,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/html' });
+    if (req.url === '/frame') return res.end('<!doctype html><body style="margin:0;height:100vh;background:#eee">frame</body>');
+    if (req.url.startsWith('/withframe')) return res.end('<!doctype html><body style="margin:0"><iframe src="/frame" style="border:0;width:100vw;height:100vh"></iframe></body>');
     res.end(PAGE.replace('PORT', server.address().port));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -97,16 +99,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       for (let i = 1; i <= 10; i++) { await page.mouse.move(x + dx * i / 10, y + dy * i / 10); await sleep(20); }
       await page.mouse.up(); await sleep(800);
     }
-    async function gesture(dirs, at) {
+    async function gesture(dirs, at, pg) {
+      pg = pg || page;
       const p = at || { x: 600, y: 400 };
-      await page.mouse.move(p.x, p.y);
-      await page.mouse.down({ button: 'right' });
+      await pg.mouse.move(p.x, p.y);
+      await pg.mouse.down({ button: 'right' });
       let x = p.x, y = p.y;
       for (const d of dirs) {
         const [dx, dy] = { U: [0, -80], D: [0, 80], L: [-80, 0], R: [80, 0] }[d];
-        x += dx; y += dy; await page.mouse.move(x, y, { steps: 8 });
+        x += dx; y += dy; await pg.mouse.move(x, y, { steps: 8 });
       }
-      await page.mouse.up({ button: 'right' });
+      await pg.mouse.up({ button: 'right' });
       await sleep(600);
     }
 
@@ -174,6 +177,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await gesture('DU', { x: f.x + 20, y: f.y + f.height / 2 });
     const val = await page.inputValue('#field');
     check('gesture ↓↑ pastes into field under cursor', val === 'hello world', JSON.stringify(val));
+
+    // ↓↑→ duplicates the current tab: same URL, background, right of current
+    await page.goto(base + '/dup?x=1#h'); await sleep(400);
+    await gesture('DUR');
+    t = await tabs();
+    check('gesture ↓↑→ duplicates tab in background to the right',
+      t.length === 2 && t[0].url === base + '/dup?x=1#h' && t[0].active && t[1].url === base + '/dup?x=1#h' && !t[1].active, JSON.stringify(t));
+    await closeOthers();
+
+    // In an iframe, the top-level page URL is duplicated, not the frame URL
+    await page.goto(base + '/withframe'); await sleep(600);
+    await gesture('DUR');
+    t = await tabs();
+    check('gesture ↓↑→ inside an iframe duplicates the top-level page',
+      t.length === 2 && t[1].url === base + '/withframe' && !t[1].active, JSON.stringify(t));
+    await closeOthers();
+    await page.goto(base + '/'); await sleep(400);
 
     const p2 = await ctx.newPage(); await p2.goto(base + '/second'); await sleep(300);
     before = (await tabs()).length;
